@@ -1,0 +1,106 @@
+<div class="container-fluid text-center">
+    <div class="row content">
+        <div class="col-sm-2"></div>
+        <!-- Titulo del main -->
+        <div class="col-sm-8">
+            <h1>Publicación</h1>
+
+            <hr class="border border-dark border-1 opacity-75">
+            <h5 class="text-start">Publicado por: <b>{{publicacion.nombre}}</b></h5>
+
+            <!-- Container de publicaciones -->
+            <!--Titulo y etiquetas  -->
+            <div class="container p-4 my-4 card-verpublicacion" data-tipo-fallo="{{publicacion.tipoFallo}}">
+                <div class="row text-start">
+                    <div class="col">
+                        <h4>{{publicacion.titulo}}</h4>
+                    </div>
+                    <div class="col text-end">
+                        <span class="badge text-badge"
+                            data-tipo-fallo="{{publicacion.tipoFallo}}">{{publicacion.tipoFallo}}</span>
+                    </div>
+                </div>
+                <!-- Primera fila -->
+                <div class="row text-start my-3 rounded-5">
+                    <div class="col border border-dark rounded-2 me-3"><b>Marca:</b> {{publicacion.marca}}</div>
+                    <div class="col border border-dark rounded-2 me-3"><b>Modelo:</b> {{publicacion.modelo}}</div>
+                    <div class="col border border-dark rounded-2 me-3"><b>Año:</b> {{publicacion.añoVehiculo}}</div>
+                    <div class="col border border-dark rounded-2"><b>Kilometraje:</b> {{publicacion.kilometraje}}</div>
+                </div>
+                <!-- Segunda fila -->
+                <div class="row text-start p-2 border border-dark rounded-2">
+                    <div class="col"><b>Descripción: </b>{{publicacion.descripcion}}</div>
+                </div>
+                <div>
+                    <p class="text-end mt-4 text-dark">{{timeago publicacion.fechaPublicacion}}</p>
+                </div>
+                <hr class="border border-secondary border-1 opacity-75">
+                <!-- Sección de comentarios -->
+                <div class="row text-start mt-4 text-dark">
+                    <h5>Comentarios:</h5>
+                    {{#each comentarios}}
+                    {{> renderComentario this nivel=0 }}
+                    {{/each}}
+                    <!-- Área de comentario que se expande -->
+                    <div class="row mt-2 text-start" id="comment-area" style="display: none;">
+                        <form action="/publicacion/verpublicacion/{{publicacion.idPublicacion}}/comentar" method="POST">
+                            <textarea class="form-control mx-3 area-comentario" name="contenido" rows="3"
+                                placeholder="Escribe tu comentario"></textarea>
+                            <button class="btn btn-success mt-2 mx-3 btn-mis-publicaciones" type="submit">
+                                Enviar
+                            </button>
+                        </form>
+                    </div>
+                    <!-- Botón de comentar -->
+                    <div class="row mt-4">
+                        <button class="btn btn-primary mx-3 mb-2 btn-mis-publicaciones"
+                            onclick="toggleComment()">Comentar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        {{! Script para mostrar y ocultar las areas para comentar y responder }}
+        <script>
+            function toggleComment() {
+                const commentArea = document.getElementById('comment-area');
+                commentArea.style.display = (commentArea.style.display === 'none' || commentArea.style.display === '') ? 'block' : 'none';
+            }
+
+            function toggleReply(replyId) {
+                const replyArea = document.getElementById(replyId);
+                replyArea.style.display = (replyArea.style.display === 'none' || replyArea.style.display === '') ? 'block' : 'none';
+            }
+        </script>
+
+
+        {{! Script para asignar un color a los tipos de fallo }}
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                // Selecciona todos los elementos que tienen el atributo data-tipo-fallo
+                const fallos = document.querySelectorAll('span[data-tipo-fallo]');
+
+                // Itera sobre los elementos y asigna la clase según el tipo de fallo
+                fallos.forEach(function (fallo) {
+                    const tipoFallo = fallo.getAttribute('data-tipo-fallo');
+
+                    // Aplica la clase Bootstrap según el valor del tipo de fallo
+                    switch (tipoFallo) {
+                        case 'Mecanico':
+                            fallo.classList.add('bg-danger');
+                            break;
+                        case 'Electronico':
+                            fallo.classList.add('bg-warning');
+                            break;
+                        case 'Electrico':
+                            fallo.classList.add('bg-primary');
+                            break;
+                        case 'Otros':
+                            fallo.classList.add('bg-secondary');
+                            break;
+                        default:
+                            fallo.classList.add('bg-info');
+                    }
+                });
+            });
+        </script>

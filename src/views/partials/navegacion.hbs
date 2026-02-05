@@ -1,0 +1,55 @@
+<nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+    <div class="container-fluid">
+        <a href="/index" class="d-flex">
+            <img src="/img/logo.webp" alt="Logo" width="35" height="35" class="mx-4">
+        </a>
+        <ul class="nav col-12 col-lg-auto me-lg-auto justify-content-center mb-md-0 nav-underline">
+            {{! currentPage es una variable que se pasa desde el controlador y se compara con el nombre de la página actual para saber si debe estar activa o no. }}
+            <li><a href="/index" class="nav-link px-0 text-white hover-nav-link {{#if (eq currentPage 'index')}}active{{/if}}">Inicio</a></li> 
+            <li><a href="/publicacion" class="nav-link px-0 text-white hover-nav-link {{#if (eq currentPage 'publicaciones')}}active{{/if}}">Publicaciones</a></li>
+            <li><a href="/tendencias" class="nav-link px-0 text-white hover-nav-link {{#if (eq currentPage 'tendencias')}}active{{/if}}">Tendencias</a></li>
+        </ul>
+        {{! Si el usuario está autenticado, muestra el botón de publicar falla y el menú desplegable con las opciones de perfil. Si no está autenticado, muestra los botones de iniciar sesión y registrarse. }}
+        {{#if usuario}}
+        <a href="/publicacion/publicar"> 
+            <button type="button" class="btn btn-sm me-3 btn-falla-nav">
+                Publicar Falla
+            </button>
+            </a>
+        <div class="dropstart me-3" >
+            <a href="#" class="d-block text-decoration-none icono-perfil" data-bs-toggle="dropdown" aria-expanded="false">
+                <img src="/img/perfil-icono.webp" alt="perfil" width="32" height="32" >
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end mt-2 p-2 shadow dropmenu-nav">
+                <li class="text-start ms-2 ps-2"><img src="/img/persona-icono.webp" alt="Usuario" width="25" height="25" class="me-2"><b>{{usuario.nombre}}</b></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="/autenticacion/perfil">Perfil</a></li>
+                <li><a class="dropdown-item" href="/publicacion/mispublicaciones">Mis publicaciones</a></li>
+                <li><a class="dropdown-item" href="/publicacion/publicar">Publicar Falla</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="/autenticacion/cerrar-sesion">Cerrar sesión</a></li>
+            </ul>
+            </div>
+        {{else}}
+        <div class="text-end me-4">
+            <a href="/autenticacion/iniciar-usuario"> 
+            <button type="button" class="btn btn-index">
+                Iniciar sesión
+            </button>
+            </a>
+            <a href="/autenticacion/registrar-usuario">
+                <button type="button" class="btn btn-index">
+                Registrarse
+            </button>
+            </a>
+        </div>
+        
+        
+        {{/if}}
+
+
+
+        
+    </div>
+    </div>
+</nav>

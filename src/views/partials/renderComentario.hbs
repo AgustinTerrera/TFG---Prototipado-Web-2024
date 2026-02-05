@@ -1,0 +1,40 @@
+{{! Renderiza un comentario y sus respuestas recursivamente }}
+
+
+<div style="margin-left: {{multiply nivel 20}}px; border-left: 1px solid #ccc; border-bottom:1px solid #ccc; padding: 10px;"
+    class="comment my-2 bg-light {{#if esSolucion}}solucion{{/if}}"> {{!-- Si el comentario es solución, se le agrega la clase 'solucion' --}}
+    <div class="row">
+        <div class="col">
+            <b style="color:#FA6800">{{nombreUsuario}}</b> - <span>{{contenido}}</span>
+        </div>
+        <div class="col text-end">
+            {{#if @root.esDueno}}{{!-- Si el usuario autenticado es dueño de la publicación --}}
+            
+            {{!-- Formulario para fijar o quitar la solución --}}
+            <form action="/publicacion/verpublicacion/{{@root.publicacion.idPublicacion}}/fijar/{{idComentario}}" 
+                method="POST" style="display:inline;">
+                <button type="submit" class="btn btn-sm btn-link text-dark">{{#if esSolucion}}Quitar solución{{else}}Marcar como solución{{/if}}</button>
+            </form>
+            {{/if}}
+            <button class="btn btn-sm btn-mis-publicaciones w-25"
+                onclick="toggleReply('reply{{idComentario}}')">Responder</button>
+            <small class="text-dark">- {{timeago fechaComentario}}</small>
+        </div>
+    </div>
+
+    <!-- Área de respuesta oculta -->
+    <div class="reply-area mt-2" id="reply{{idComentario}}" style="display: none;">
+        <form action="/publicacion/verpublicacion/{{@root.publicacion.idPublicacion}}/responder/{{idComentario}}"
+            method="POST">
+            <textarea class="form-control mb-2 area-comentario" name="contenido" rows="2" placeholder="Escribe tu respuesta"></textarea>
+            <button class="btn btn-sm btn-success btn-mis-publicaciones" type="submit">
+                Enviar
+            </button>
+        </form>
+    </div>
+
+    <!-- Renderizado recursivo para respuestas -->
+    {{#each respuestas}}
+    {{> renderComentario this nivel=(increment ../nivel) }}
+    {{/each}}
+</div>

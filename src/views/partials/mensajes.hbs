@@ -1,0 +1,43 @@
+{{#if mensajes}}
+<div class="container p-4">
+    <div class="row">
+        <div class="col-md-4 mx-auto">
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                {{mensajes}}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{{/if}}
+
+
+{{#if exito}}
+<div class="container p-4">
+    <div class="row">
+        <div class="col-md-4 mx-auto">
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                {{exito}}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{{/if}}
+
+{{!-- Script para remover luego de 1 segundos el mensaje--}}
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const alerts = document.querySelectorAll('.alert');
+
+        alerts.forEach(alert => {
+            setTimeout(() => {
+                alert.classList.remove('show');  
+                alert.classList.add('fade');     
+                setTimeout(() => alert.remove(), 500);  
+            }, 1000);  
+        });
+    });
+</script>

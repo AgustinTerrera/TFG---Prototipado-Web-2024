@@ -1,0 +1,123 @@
+<main class="form-signin w-100 m-100 d-flex py-4 justify-content-center">
+    <form class="justify-content-center form-usuario" action="/autenticacion/registrar-usuario" method="POST" id="registroForm" >
+
+        <img class="mb-4 mx-auto d-block" src="/img/logo.webp" alt="Logo" width="100" height="100">
+
+        <h3 class="mb-3 fw-normal text-center">Complete el formulario de registro</h3>
+        <hr class="border border-dark border-1 opacity-75">
+
+        <div class="row g-2">
+            <div class="col-md">
+                <div class="form-floating my-3">
+                    <input type="text" class="form-control border border-dark" id="NombreInput" placeholder="Ej. Juan" name="nombre">
+                    <label for="floatingInput">Nombre</label>
+                </div>
+            </div>
+            <div class="col-md">
+                <div class="form-floating my-3">
+                    <input type="text" class="form-control border border-dark" id="ApellidoInput" placeholder="Ej. Perez" name="apellido">
+                    <label for="floatingInput">Apellido</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-floating">
+            <input type="email" class="form-control border border-dark" id="CorreoInput" placeholder="Ej. name@example.com" name="correo">
+            <label for="CorreoInput">Correo electrónico</label>
+        </div>
+        <small class="text-dark" style="font-weight: 600;">La contraseña debe tener al menos 8 caracteres, incluir una letra mayúscula, una minúscula y un número.</small>
+        <div>
+                <div class="form-floating mb-3">
+                    <input type="password" class="form-control border border-dark" id="Contraseña" placeholder="Contraseña" name="password">
+                    <label for="Contraseña">Contraseña</label>
+                    <div class="invalid-feedback"></div>
+                </div>
+            </div>
+        <div class="form-floating my-1">
+            <input type="password" class="form-control border border-dark" id="RepetirContraseña" placeholder="Repetir Contraseña">
+            <label for="RepetirConstraseña">Repetir contraseña</label>
+            <div class="invalid-feedback">Las contraseñas no coinciden.</div>
+        </div>
+
+        <div class="form-check text-start my-2">
+            <input class="form-check-input border border-dark" type="checkbox" id="condicionesCheck">
+            <label class="form-check-label" for="condicionesCheck">
+                Estoy de acuerdo con los <a href="/index" target="_blank" rel="noopener noreferrer" class="terminos">Términos y Condiciones de uso.</a> 
+            </label>
+            <div class="invalid-feedback">Debe aceptar los términos y condiciones para registrarse.</div>
+        </div>
+        <div class="container text-center">
+            <button class="btn btn-lg mt-2 w-25 btn-index" type="submit">Registrar</button>
+        </div>
+    </form>
+</main>
+
+{{! Mensajes de error }}
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+        const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl));
+    });
+
+</script>
+
+{{! Validación del formulario de registro }}
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const form = document.getElementById("registroForm");
+        const contraseñaInput = document.getElementById("Contraseña");
+        const repetirContraseñaInput = document.getElementById("RepetirContraseña");
+        const condicionesCheck = document.getElementById("condicionesCheck");
+
+        // Requisitos de la contraseña
+        function validarContraseña() {
+            const contraseña = contraseñaInput.value;
+            const regex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
+            if (!regex.test(contraseña)) {
+                contraseñaInput.classList.add("is-invalid");
+                return false;
+            } else {
+                contraseñaInput.classList.remove("is-invalid");
+                return true;
+            }
+        }
+
+        // Verificar que ambas contraseñas coincidan
+        function validarCoincidenciaContraseñas() {
+            if (contraseñaInput.value !== repetirContraseñaInput.value) {
+                repetirContraseñaInput.classList.add("is-invalid");
+                return false;
+            } else {
+                repetirContraseñaInput.classList.remove("is-invalid");
+                return true;
+            }
+        }
+
+        // Validación en el submit
+        form.addEventListener("submit", function (e) {
+            const esValidaContraseña = validarContraseña();
+            const coincidenContraseñas = validarCoincidenciaContraseñas();
+
+            // Verificar que el checkbox esté activado
+            if (!condicionesCheck.checked) {
+                condicionesCheck.classList.add("is-invalid");
+                alert("Debe aceptar los términos y condiciones para registrarse.");
+                e.preventDefault();
+                return;
+            } else {
+                condicionesCheck.classList.remove("is-invalid");
+            }
+
+            // Si alguna validación falla, evitar el envío del formulario
+            if (!esValidaContraseña || !coincidenContraseñas) {
+                e.preventDefault();
+            }
+        });
+
+        // Validaciones en tiempo real
+        contraseñaInput.addEventListener("input", validarContraseña);
+        repetirContraseñaInput.addEventListener("input", validarCoincidenciaContraseñas);
+    });
+</script>
+
+

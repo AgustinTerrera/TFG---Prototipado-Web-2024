@@ -1,0 +1,90 @@
+<div class="container p-4">
+    <div class="row">
+        <form class="justify-content-center mx-auto" action="/publicacion/modificar/{{publicacion.idPublicacion}}" method="POST" style="max-width: 900px;">
+            <img class="mb-3 mx-auto d-block" src="/img/logo.webp" alt="Logo" width="100" height="100">
+
+            <h1 class="h3 mb-3 fw-normal text-center">Complete el formulario</h1>
+
+            <hr class="border border-dark border-1 opacity-75">
+
+            <div class="row g-3 mb-1 mt-1">
+                <div class="col-md">
+                    <div class="form-floating">
+                        <input type="text" class="form-control border border-dark" placeholder="titulo de la publicacion" name="titulo" value="{{publicacion.titulo}}">
+                        <label for="floatingInput" >Título</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-3 mt-0">
+                <div class="col-md">
+                    <div class="form-floating">
+                        <input type="text" class="form-control border border-dark" placeholder="Ej. Renault" name="marca" value="{{publicacion.marca}}">
+                        <label for="floatingInput">Marca</label>
+                    </div>
+                </div>
+                <div class="col-md">
+                    <div class="form-floating">
+                        <input type="text" class="form-control border border-dark" placeholder="Ej. Logan" name="modelo" value="{{publicacion.modelo}}">
+                        <label for="floatingInput">Modelo</label>
+                    </div>
+                </div>
+                <div class="col-md">
+                    <div class="form-floating">
+                        <input type="number" class="form-control border border-dark" placeholder="Ej. 2022" name="añoVehiculo" id="añoVehiculo" min="1901" max="2155" value="{{publicacion.añoVehiculo}}">
+                        <label for="añoVehiculo">Año</label>
+                        <small id="errorAño" style="color: red; display: none; text-align: center;">Por favor, ingrese un año entre 1901 y 2155.</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-3 my-0">
+                <div class="col-md">
+                    <div class="form-floating mb-3">
+                        <input type="number" class="form-control border border-dark" placeholder="Ej. 100000" name="kilometraje" value="{{publicacion.kilometraje}}">
+                        <label for="floatingInput">Kilometraje</label>
+                    </div>
+                </div>
+                <div class="form-floating my-auto mb-2">
+                    <select class="form-select border border-dark" aria-placeholder="Tipo de fallo" name="tipoFallo">
+                        {{! Selecciona el tipo de fallo que tiene el vehículo }}
+                        <option value="Mecanico" {{#if (eq publicacion.tipoFallo 'Mecanico')}}selected{{/if}}>Mecánico</option>
+                        <option value="Electronico" {{#if (eq publicacion.tipoFallo 'Electronico')}}selected{{/if}}>Electrónico</option>
+                        <option value="Electrico" {{#if (eq publicacion.tipoFallo 'Electrico')}}selected{{/if}}>Eléctrico</option>
+                        <option value="Otros" {{#if (eq publicacion.tipoFallo 'Otros')}}selected{{/if}}>Otros</option>
+                    </select>
+                    <label for="floatingSelect" class="ms-2">Seleccione un tipo de fallo</label>
+                </div>
+            </div>
+
+            <div class="form-floating my-auto">
+                <textarea class="form-control my-2 border border-dark" placeholder="Describe el problema" name="descripcion"
+                    style="height: 100px;">{{publicacion.descripcion}}</textarea>
+                <label for="floatingTextarea2">Descripción</label>
+            </div>
+            <div class="container text-center">
+                <button class="btn btn-lg mt-3 w-25 btn-index" type="submit">Publicar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{{! Script para validar el año del vehículo, por que en la base de datos esta como tipo "Year" que funciona entre 1901 y 2155 }}
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+    const añoInput = document.getElementById('añoVehiculo');
+    const errorAño = document.getElementById('errorAño');
+
+    añoInput.addEventListener('input', () => {
+        const año = parseInt(añoInput.value, 10);
+
+        // Comprueba si el valor está dentro del rango
+        if (año < 1901 || año > 2155 || isNaN(año)) {
+            errorAño.style.display = 'block';  // Muestra el mensaje de error
+        } else {
+            errorAño.style.display = 'none';   // Oculta el mensaje de error
+        }
+    });
+});
+
+</script>
